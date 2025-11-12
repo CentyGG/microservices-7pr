@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  booking_service:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      - AMQP_URL=amqp://guest:guest@rabbitmq:5672/
+      - POSTGRES_URL=postgresql://user:password@postgres:5432/booking_db
+    depends_on:
+      - rabbitmq
+      - postgres
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  postgres:
+    image: postgres:14
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=booking_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

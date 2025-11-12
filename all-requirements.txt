@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+asyncpg
+passlib[bcrypt]
+python-jose[cryptography]
+pydantic[email]
+pydantic-settings
+httpx 
+python-jose
+pytest

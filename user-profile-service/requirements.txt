@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-jose[cryptography]
+pydantic[email]
+pytest
+requests
+httpx  # (опционально, но requests проще для e2e)
+fastapi[all]
+pydantic-settings
